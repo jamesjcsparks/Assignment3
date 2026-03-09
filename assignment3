@@ -1,0 +1,61 @@
+# Program Name: Assignment2.py
+# Course:
+# Adv Application Development Section 01 Spring Semester 2026 CO
+# Student Name: JC Sparks
+# Assignment Number: 3
+# Due Date: 03/08/2026
+# Purpose: The program automatically updates the result as the
+# user types a value. It  handles invalid input such as letters or blank spaces
+# without crashing.
+# Resources Used: Class notes, Python documentation, Tkinter documentation
+
+# Import tkinter for creating the GUI
+import tkinter as tk
+
+# Conversion constant
+MPG_TO_KML = 0.425143707
+
+# Function to update the result when the user types
+def convert(event=None):
+    try:
+        # Get value from input box
+        mpg = float(entry_mpg.get())
+
+        # Convert mpg to km/l
+        kml = mpg * MPG_TO_KML
+
+        # Display result rounded to 4 decimals
+        result_var.set(f"{kml:.4f}")
+    except:
+        # If user enters letters or leaves it blank, show empty result
+        result_var.set("")
+
+
+window = tk.Tk()
+window.title("MPG to KM/L Converter")
+window.geometry("300x150")
+
+# MPG input
+label_mpg = tk.Label(window, text="Miles per Gallon (MPG):")
+label_mpg.pack(pady=5)
+
+# box for MPG
+entry_mpg = tk.Entry(window)
+entry_mpg.pack()
+
+
+entry_mpg.bind("<KeyRelease>", convert)
+
+# result
+label_result_text = tk.Label(window, text="Kilometers per Liter (KM/L):")
+label_result_text.pack(pady=5)
+
+# store result
+result_var = tk.StringVar()
+
+# display result
+label_result = tk.Label(window, textvariable=result_var, font=("Arial", 12))
+label_result.pack()
+
+# GUI application
+window.mainloop()
